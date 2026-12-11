@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Divya Sparsh Holistic Ayurveda &amp; Wellness Centre, classic botanical</title>
-<meta name="claude:search" content="Homepage prototype for a small Ayurveda practice offering consultations, Meru Chikitsa and Panchakarma. Visitors switch between light and dark themes, read about each therapy, ask a question, request a booking with session type, date and time, and partners send a collaboration enquiry; forms show an on-page confirmation. Divya Sparsh Holistic Ayurveda and Wellness Centre with Dr. Jyoti Bahekar: logo green and gold design with an engraved mortar, branches and ornate frame.">
+<meta name="claude:search" content="Homepage prototype for a small Ayurveda practice offering consultations, Meru Chikitsa and Panchakarma. Visitors switch between light and dark themes, read about each therapy, ask a question, request a booking with session type, date and time, and partners send a collaboration enquiry; forms show an on-page confirmation. Divya Sparsh Holistic Ayurveda and Wellness Centre with Dr. Jyoti Bahekar: traditional deep green and gold design with an engraved mortar, branches and ornate frame.">
 <script>{var t='light';try{if(localStorage.getItem('jb-theme')==='dark')t='dark'}catch(e){}document.documentElement.dataset.theme=t}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -12,19 +12,19 @@
 /* VOICE traditional, dignified, quietly confident; a respected family vaidya's apothecary
    IDEA an old Ayurvedic herbal label: deep green paper, gold engraving, ornate double frame
    PICTURE a gold-engraved mortar and pestle between two leafy branches under a radiant sun, in an arched frame
-   COLOUR the Divya Sparsh logo green (#02973F) and its deeper shades with ivory, gold as the sharp accent, leaves in mid green
+   COLOUR deep forest green and ivory, gold as the sharp accent, leaves in mid green
    TYPE Cormorant Garamond display + Source Sans 3 text
    LAYOUT laptop: full-bleed green hero with the framed engraving left and title right; phone: title, engraving, actions */
 :root{color-scheme:light dark;
 --display:"Cormorant Garamond",Georgia,serif;--body:"Source Sans 3",system-ui,sans-serif;--dw:700;--h1max:4rem;--h2max:2.9rem;--h3:1.65rem;
 --r:6px;--ri:6px;--rb:4px;
---bg:light-dark(#f8f3e6,#0b1a11);--ink:light-dark(#1d2c23,#ede4cb);--muted:light-dark(#56665a,#b5b49c);
---brand:light-dark(#027a33,#d2b05a);--brand2:light-dark(#01632a,#e2c26e);--on-brand:light-dark(#f8efd6,#10190f);
---accent:light-dark(#b38b33,#d2b05a);--gold:#cfa94e;--soft:light-dark(#efe6cf,#142a1b);--card:light-dark(#fffcf3,#102417);
---field:light-dark(#fffdf8,#0b1a11);--fline:light-dark(#d3c49f,#345040);--line:light-dark(#e1d4b3,#1f3a28);
---pick:light-dark(#f1e7c9,#1d3d27);--ring:light-dark(#b38b3340,#d2b05a40);--focus:light-dark(#b38b33,#e2c26e);--link:light-dark(#027a33,#e2c26e);
---navbg:light-dark(#f8f3e6eb,#0b1a11eb);--deep:light-dark(#015a26,#03351a);--ondeep:light-dark(#f4ead0,#efe3c4);
---fbg:light-dark(#015a26,#022a14);--fink:light-dark(#f4ead0,#efe3c4);--fmuted:light-dark(#c9c3a2,#aaa98f);--fline2:light-dark(#127a3c,#0f3d22)}
+--bg:light-dark(#f8f3e6,#0f1a14);--ink:light-dark(#1d2c23,#ede4cb);--muted:light-dark(#56665a,#b5b49c);
+--brand:light-dark(#1c4a34,#d2b05a);--brand2:light-dark(#143826,#e2c26e);--on-brand:light-dark(#f8efd6,#10190f);
+--accent:light-dark(#b38b33,#d2b05a);--gold:#cfa94e;--soft:light-dark(#efe6cf,#1a2b20);--card:light-dark(#fffcf3,#14231a);
+--field:light-dark(#fffdf8,#0f1a14);--fline:light-dark(#d3c49f,#3c4c3e);--line:light-dark(#e1d4b3,#25362a);
+--pick:light-dark(#f1e7c9,#263a2b);--ring:light-dark(#b38b3340,#d2b05a40);--focus:light-dark(#b38b33,#e2c26e);--link:light-dark(#1c4a34,#e2c26e);
+--navbg:light-dark(#f8f3e6eb,#0f1a14eb);--deep:light-dark(#173d2c,#0a2116);--ondeep:light-dark(#f4ead0,#efe3c4);
+--fbg:light-dark(#173d2c,#081a11);--fink:light-dark(#f4ead0,#efe3c4);--fmuted:light-dark(#c9c3a2,#aaa98f);--fline2:light-dark(#2f5a43,#1f3528)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 
 *{box-sizing:border-box;min-width:0}
@@ -152,7 +152,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);b
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 
 h1,h2{letter-spacing:-.005em}
-.lg-bg{fill:#02973F}.lg-lf{fill:var(--gold);stroke:var(--gold)}
+.lg-bg{fill:light-dark(#1c4a34,#173d2c)}.lg-lf{fill:var(--gold);stroke:var(--gold)}
 .hero{background:var(--deep);color:var(--ondeep);position:relative}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--gold) 0 18px,transparent 18px 26px);opacity:.75}
 .hero .lead,.hero .facts{color:light-dark(#d9d2b4,#c9c3a2)}
@@ -164,18 +164,18 @@ h1,h2{letter-spacing:-.005em}
 .hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 .hero-art{order:-1;width:min(100%,440px)}
 .hero-art svg{width:100%;height:auto}
-.bgp{fill:light-dark(#02702f,#03401f)}.win{fill:light-dark(#02973F,#02602b)}
+.bgp{fill:light-dark(#1f4c37,#123323)}.win{fill:light-dark(#255a41,#174230)}
 .fr1{fill:none;stroke:var(--gold);stroke-width:2.5}.fr2{fill:none;stroke:var(--gold);stroke-width:1}
 .corner{fill:none;stroke:var(--gold);stroke-width:1.6}.gfill{fill:var(--gold)}
 .sunr{stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;transform-box:fill-box;transform-origin:center;animation:turn 90s linear infinite}
 @keyframes turn{to{transform:rotate(360deg)}}
 .sun3{fill:var(--gold)}
 .stem3{fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round}
-.lfa{fill:#2ea252;stroke:var(--gold);stroke-width:1.3}.lfb{fill:#027a33;stroke:var(--gold);stroke-width:1.3}
+.lfa{fill:#3d7a57;stroke:var(--gold);stroke-width:1.3}.lfb{fill:#2f6a4b;stroke:var(--gold);stroke-width:1.3}
 .vein{fill:none;stroke:var(--gold);stroke-width:.9}
 .grd{stroke:var(--gold);stroke-width:1.6}.seed{fill:var(--gold);opacity:.8}
 .gd1{stop-color:#a98330}.gd2{stop-color:#e7c977}.gd3{stop-color:#9b7426}
-.bowl-in{fill:#013d1b;stroke:#e7c977;stroke-width:1.5}
+.bowl-in{fill:#0f2a1d;stroke:#e7c977;stroke-width:1.5}
 .bowl-l{fill:none;stroke:#f6e3a6;stroke-width:4;stroke-linecap:round;opacity:.8}
 .bowl-b{fill:none;stroke:#7d5d1c;stroke-width:1.6;stroke-dasharray:3 6}
 .therapies .th{background:var(--card);padding:36px 32px 30px;border:1px solid var(--accent);outline:1px solid var(--accent);outline-offset:-9px}
@@ -184,7 +184,7 @@ h1,h2{letter-spacing:-.005em}
 .about{background:var(--deep);color:var(--ondeep)}
 .about .small,.about p{color:light-dark(#e5dcc0,#d8cfb2)}
 .about .values li::before{border-color:var(--gold)}
-.pt-bg{fill:light-dark(#02973F,#02602b);stroke:var(--gold);stroke-width:3}.pt-c{fill:none;stroke:var(--gold);stroke-width:2}.pt-t{fill:var(--gold)}.pt-l{fill:#2ea252;stroke:var(--gold);stroke-width:1.5}.pt-l2{fill:#027a33;stroke:var(--gold);stroke-width:1.5}.pt-s{stroke:var(--gold);stroke-width:2.4}
+.pt-bg{fill:light-dark(#255a41,#174230);stroke:var(--gold);stroke-width:3}.pt-c{fill:none;stroke:var(--gold);stroke-width:2}.pt-t{fill:var(--gold)}.pt-l{fill:#3d7a57;stroke:var(--gold);stroke-width:1.5}.pt-l2{fill:#2f6a4b;stroke:var(--gold);stroke-width:1.5}.pt-s{stroke:var(--gold);stroke-width:2.4}
 .book .panel{border-color:var(--accent);box-shadow:0 0 0 5px var(--card),0 0 0 6px var(--line)}
 .duo-band{background:var(--soft)}
 .duo .panel{border-color:var(--line)}
