@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dr. Jyoti Bahekar silver sky</title>
-<meta name="claude:search" content="Homepage prototype for a small Ayurveda practice offering consultations, Meru Chikitsa and Panchakarma. Visitors read about each therapy, ask a question, request a booking with session type, date and time, and partners send a collaboration enquiry; forms show an on-page confirmation. Light silver and white design with pastel sky blue and fine gold accents, showing a white lotus on a still lake at sunrise.">
+<meta name="claude:search" content="Homepage prototype for a small Ayurveda practice offering consultations, Meru Chikitsa and Panchakarma. Visitors switch between light and dark themes, read about each therapy, ask a question, request a booking with session type, date and time, and partners send a collaboration enquiry; forms show an on-page confirmation. Light silver and white design with pastel sky blue and fine gold accents, showing a white lotus on a still lake at sunrise.">
+<script>try{var t=localStorage.getItem('jb-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;600;700&display=swap">
 <style>
@@ -58,6 +59,12 @@ svg{display:block;max-width:100%}
 .btn-main:hover{background:var(--brand2)}
 .btn-ghost{background:transparent;border-color:currentColor;color:inherit}
 .btn-ghost:hover{background:var(--soft)}
+.mode{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--fline);background:transparent;color:inherit;cursor:pointer;padding:0}
+.mode:hover{background:var(--soft)}
+.mode svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mode .i-sun{display:none}
+.mode[data-now=dark] .i-sun{display:block}
+.mode[data-now=dark] .i-moon{display:none}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center}
 .lead{font-size:1.18rem;color:var(--muted);max-width:33em}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 28px}
@@ -137,7 +144,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);b
 .note{font-size:.85rem;margin-top:36px!important;padding-top:18px;border-top:1px solid var(--fline2)}
 @media(max-width:900px){.book-grid,.about-grid,.duo{grid-template-columns:minmax(0,1fr)}.book-aside{position:static}.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot-grid>div:first-child{grid-column:1/-1}.portrait svg{max-width:260px}}
 @media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){html{scroll-padding-top:120px}.nav-in{gap:6px 12px;padding-block:8px;min-height:0}.links{order:3;width:100%;margin:0 -10px}.nav-cta{margin-left:auto;min-height:44px;padding:0 16px;font-size:.95rem}.brand small{display:none}}
+@media(max-width:760px){html{scroll-padding-top:120px}.nav-in{gap:6px 12px;padding-block:8px;min-height:0}.links{order:3;width:100%;margin:0 -10px}.mode{margin-left:auto}.nav-cta{min-height:44px;padding:0 16px;font-size:.95rem}.brand small{display:none}}
 @media(max-width:560px){body{font-size:16px}.foot-grid{grid-template-columns:minmax(0,1fr)}.actions .btn{flex:1 1 auto}.lead{font-size:1.08rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
 
@@ -187,6 +194,7 @@ h1,h2,h3{letter-spacing:0}
     <nav class="links" aria-label="Sections">
       <a href="#therapies">Therapies</a><a href="#about">About</a><a href="#ask">Ask a question</a><a href="#partners">Work with us</a>
     </nav>
+    <button type="button" class="mode" id="modeBtn" aria-label="Switch to dark theme"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     <a class="btn btn-main nav-cta" href="#book">Book a session</a>
   </div>
 </header>
@@ -402,6 +410,13 @@ h1,h2,h3{letter-spacing:0}
 <script>
 {
 const $=s=>document.querySelector(s);
+const root=document.documentElement,mBtn=$('#modeBtn'),mq=window.matchMedia('(prefers-color-scheme: dark)');
+const nowTheme=()=>root.dataset.theme||(mq.matches?'dark':'light');
+const paint=()=>{const n=nowTheme();mBtn.dataset.now=n;mBtn.setAttribute('aria-label',n==='dark'?'Switch to light theme':'Switch to dark theme')};
+mBtn.addEventListener('click',()=>{const next=nowTheme()==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('jb-theme',next)}catch(e){}paint()});
+if(mq.addEventListener)mq.addEventListener('change',paint);
+new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data-theme']});
+paint();
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=v=>{const p=v.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
